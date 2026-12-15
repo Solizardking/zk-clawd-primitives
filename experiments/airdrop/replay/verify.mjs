@@ -1,0 +1,1 @@
+import {readFileSync} from "node:fs"; import {checkClaimReceipt} from "./airdrop-receipt.mjs";const c=JSON.parse(readFileSync("campaign.json","utf8"));const a=(address,path)=>({address,owner:c.program,executable:false,data:readFileSync(path)});if(!checkClaimReceipt(c,a(c.distributor,"dist.bin"),a(c.ticket,"ticket.bin")))process.exit(1);
