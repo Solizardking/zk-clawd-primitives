@@ -1,0 +1,1 @@
+import {writeFileSync} from "node:fs"; import {receiptRoot} from "./airdrop-receipt.mjs";const [program,distributor,ticket,recipient,admin]=process.argv.slice(2);const c={program,distributor,ticket,recipient,admin,artifactSha256:"42".repeat(32)};writeFileSync("campaign.json",JSON.stringify(c));process.stdout.write(Buffer.from(receiptRoot(c),"hex"));
